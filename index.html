@@ -3,622 +3,1143 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Happy Birthday 🎂</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<title>Happy Birthday - Shonnnna's Special Day!!!</title>
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-  :root {
-    --rose: #ff4d8d;
-    --pink: #ff80b5;
-    --gold: #ffd700;
-    --cream: #fff5f9;
-    --deep: #2a0a1e;
-    --soft: #ffb3d1;
-  }
+:root {
+  --win-bg:      #008080;      /* classic teal desktop */
+  --silver:      #d4d0c8;
+  --silver-dark: #808080;
+  --silver-light:#ffffff;
+  --title-bar:   #000080;      /* navy title bar */
+  --title-txt:   #ffffff;
+  --btn-face:    #d4d0c8;
+  --black:       #000000;
+  --red:         #ff0000;
+  --yellow:      #ffff00;
+  --lime:        #00ff00;
+  --hotpink:     #ff00ff;
+  --blue:        #0000ff;
+}
 
-  html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
-  body {
-    background: var(--deep);
-    font-family: 'Nunito', sans-serif;
-    overflow-x: hidden;
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
-  }
+body {
+  background-color: var(--win-bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,.04) 1px, rgba(0,0,0,.04) 2px),
+    repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0,0,0,.04) 1px, rgba(0,0,0,.04) 2px);
+  background-size: 4px 4px;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  min-height: 100vh;
+  padding: 10px;
+  cursor: default;
+}
 
-  /* ── MUSIC BUTTON ── */
-  #music-btn {
-    position: fixed;
-    top: 20px; right: 20px;
-    z-index: 999;
-    background: rgba(255,77,141,0.2);
-    border: 2px solid var(--rose);
-    color: #fff;
-    font-size: 22px;
-    width: 54px; height: 54px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    backdrop-filter: blur(10px);
-    transition: all .3s ease;
-    animation: pulse-btn 2s infinite;
-  }
-  #music-btn:hover { background: var(--rose); transform: scale(1.1); }
-  @keyframes pulse-btn {
-    0%,100% { box-shadow: 0 0 0 0 rgba(255,77,141,0.5); }
-    50%      { box-shadow: 0 0 0 12px rgba(255,77,141,0); }
-  }
+/* ══════════════════════════════════
+   WIN2K MIXIN CLASSES
+══════════════════════════════════ */
 
-  /* ── STARS ── */
-  #stars-canvas {
-    position: fixed; inset: 0;
-    pointer-events: none; z-index: 0;
-  }
+/* raised 3-D border (button, panel) */
+.raised {
+  border-top:    2px solid var(--silver-light);
+  border-left:   2px solid var(--silver-light);
+  border-right:  2px solid var(--silver-dark);
+  border-bottom: 2px solid var(--silver-dark);
+}
 
-  /* ── SECTIONS ── */
-  section {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 60px 20px;
-  }
+/* sunken 3-D border (input, inset area) */
+.sunken {
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+}
 
-  /* ── HERO ── */
-  #hero {
-    background: radial-gradient(ellipse at 50% 40%, #5a0030 0%, var(--deep) 70%);
-    overflow: hidden;
-  }
-  .hero-glow {
-    position: absolute;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,77,141,0.18) 0%, transparent 70%);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    animation: breathe 4s ease-in-out infinite;
-  }
-  @keyframes breathe {
-    0%,100% { transform: translate(-50%,-50%) scale(1); }
-    50%      { transform: translate(-50%,-50%) scale(1.15); }
-  }
+/* ── WIN WINDOW ── */
+.window {
+  background: var(--silver);
+  border-top:    2px solid var(--silver-light);
+  border-left:   2px solid var(--silver-light);
+  border-right:  2px solid var(--silver-dark);
+  border-bottom: 2px solid var(--silver-dark);
+  outline: 1px solid var(--black);
+  margin-bottom: 12px;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-  .date-badge {
-    font-family: 'Nunito', sans-serif;
-    font-size: 13px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--soft);
-    margin-bottom: 18px;
-    opacity: 0;
-    animation: fadeUp .8s ease forwards .3s;
-  }
-  .hero-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(56px, 12vw, 120px);
-    color: #fff;
-    line-height: 1;
-    text-shadow: 0 0 40px rgba(255,77,141,0.6), 0 4px 20px rgba(0,0,0,0.5);
-    opacity: 0;
-    animation: fadeUp .9s ease forwards .5s;
-  }
-  .hero-sub {
-    font-size: clamp(14px, 2.5vw, 20px);
-    color: var(--pink);
-    font-weight: 300;
-    letter-spacing: 2px;
-    margin-top: 14px;
-    opacity: 0;
-    animation: fadeUp .9s ease forwards .8s;
-  }
+/* ── TITLE BAR ── */
+.title-bar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 60%, #000080 100%);
+  color: var(--title-txt);
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.title-bar-text { display: flex; align-items: center; gap: 6px; }
+.title-bar-icon { font-size: 14px; }
+.title-bar-buttons { display: flex; gap: 2px; }
+.tb-btn {
+  background: var(--btn-face);
+  border-top:    1px solid var(--silver-light);
+  border-left:   1px solid var(--silver-light);
+  border-right:  1px solid var(--silver-dark);
+  border-bottom: 1px solid var(--silver-dark);
+  width: 16px; height: 14px;
+  font-size: 9px;
+  font-family: "Marlett", "Webdings", sans-serif;
+  color: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+.tb-btn:active {
+  border-top:    1px solid var(--silver-dark);
+  border-left:   1px solid var(--silver-dark);
+  border-right:  1px solid var(--silver-light);
+  border-bottom: 1px solid var(--silver-light);
+}
+.tb-btn.close-btn { color: #cc0000; font-weight: bold; font-family: Arial, sans-serif; font-size: 10px; }
 
-  /* birthday girl name */
-  .hero-name {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(40px, 8vw, 80px);
-    color: var(--gold);
-    margin-top: 10px;
-    text-shadow: 0 0 30px rgba(255,215,0,0.5);
-    opacity: 0;
-    animation: fadeUp .9s ease forwards 1s;
-  }
+/* ── MENU BAR ── */
+.menu-bar {
+  background: var(--silver);
+  border-bottom: 1px solid var(--silver-dark);
+  padding: 2px 4px;
+  display: flex; gap: 0;
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 12px;
+}
+.menu-item {
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.menu-item:hover { background: var(--title-bar); color: #fff; }
 
-  /* balloons */
-  .balloons {
-    position: absolute; bottom: -10px;
-    width: 100%; display: flex; justify-content: space-around;
-    pointer-events: none;
-  }
-  .balloon {
-    width: 40px; height: 50px;
-    border-radius: 50%;
-    animation: float-balloon linear infinite;
-    opacity: .85;
-  }
-  .balloon:nth-child(1){ background:#ff4d8d; animation-duration:6s; animation-delay:0s; }
-  .balloon:nth-child(2){ background:#ffd700; animation-duration:8s; animation-delay:1s; }
-  .balloon:nth-child(3){ background:#ff80b5; animation-duration:7s; animation-delay:2s; }
-  .balloon:nth-child(4){ background:#c84bff; animation-duration:9s; animation-delay:.5s; }
-  .balloon:nth-child(5){ background:#ff6b6b; animation-duration:6.5s; animation-delay:1.5s; }
-  .balloon:nth-child(6){ background:#4bcfff; animation-duration:7.5s; animation-delay:.8s; }
-  @keyframes float-balloon {
-    0%   { transform: translateY(0) rotate(-5deg); opacity:.85; }
-    50%  { transform: translateY(-110vh) rotate(5deg); opacity:.85; }
-    100% { transform: translateY(-220vh) rotate(-5deg); opacity:0; }
-  }
+/* ── WINDOW CONTENT AREA ── */
+.win-content {
+  padding: 10px;
+}
 
-  /* ── COUNTDOWN ── */
-  #countdown { background: linear-gradient(160deg, #1a001a 0%, #2e0038 100%); }
-  .section-label {
-    font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
-    color: var(--soft); margin-bottom: 24px;
-    opacity: 0; animation: fadeUp .8s ease forwards .2s;
-  }
-  .cd-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(36px, 7vw, 70px);
-    color: #fff; margin-bottom: 40px;
-    opacity: 0; animation: fadeUp .8s ease forwards .4s;
-  }
-  .cd-boxes {
-    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
-    opacity: 0; animation: fadeUp .8s ease forwards .6s;
-  }
-  .cd-box {
-    background: rgba(255,77,141,0.12);
-    border: 1px solid rgba(255,77,141,0.3);
-    border-radius: 20px;
-    padding: 20px 28px;
-    min-width: 90px;
-    backdrop-filter: blur(8px);
-    transition: transform .2s;
-  }
-  .cd-box:hover { transform: translateY(-6px); }
-  .cd-num {
-    font-size: clamp(36px, 6vw, 60px);
-    font-weight: 700; color: var(--rose);
-    line-height: 1;
-    text-shadow: 0 0 20px rgba(255,77,141,0.5);
-  }
-  .cd-lbl { font-size: 11px; letter-spacing: 3px; color: var(--soft); text-transform: uppercase; margin-top: 6px; }
-  .birthday-msg {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(36px, 7vw, 70px);
-    color: var(--gold);
-    text-shadow: 0 0 30px rgba(255,215,0,0.4);
-    animation: rainbow 3s linear infinite;
-    display: none;
-  }
-  @keyframes rainbow {
-    0%  { color: #ff4d8d; }
-    25% { color: #ffd700; }
-    50% { color: #ff80b5; }
-    75% { color: #c84bff; }
-    100%{ color: #ff4d8d; }
-  }
+/* ── WIN2K BUTTONS ── */
+.win-btn {
+  background: var(--btn-face);
+  border-top:    2px solid var(--silver-light);
+  border-left:   2px solid var(--silver-light);
+  border-right:  2px solid var(--silver-dark);
+  border-bottom: 2px solid var(--silver-dark);
+  outline: 1px solid var(--black);
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 12px;
+  padding: 4px 16px;
+  cursor: pointer;
+  color: var(--black);
+  min-width: 75px;
+}
+.win-btn:active, .win-btn.pressed {
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+  padding: 5px 15px 3px 17px;
+}
+.win-btn:focus { outline: 1px dotted var(--black); }
 
-  /* ── WISHES ── */
-  #wishes { background: radial-gradient(ellipse at 60% 30%, #380028 0%, #12001a 70%); }
-  .wishes-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(40px, 8vw, 80px);
-    color: #fff; margin-bottom: 50px;
-  }
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px; max-width: 900px; width: 100%;
-  }
-  .wish-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,77,141,0.2);
-    border-radius: 24px; padding: 32px 24px;
-    backdrop-filter: blur(10px);
-    transition: transform .3s, box-shadow .3s;
-    opacity: 0;
-    animation: fadeUp .8s ease forwards;
-  }
-  .wish-card:nth-child(1){ animation-delay:.2s; }
-  .wish-card:nth-child(2){ animation-delay:.4s; }
-  .wish-card:nth-child(3){ animation-delay:.6s; }
-  .wish-card:nth-child(4){ animation-delay:.8s; }
-  .wish-card:nth-child(5){ animation-delay:1s;  }
-  .wish-card:nth-child(6){ animation-delay:1.2s;}
-  .wish-card:hover {
-    transform: translateY(-10px) rotate(1deg);
-    box-shadow: 0 20px 50px rgba(255,77,141,0.25);
-    border-color: rgba(255,77,141,0.5);
-  }
-  .wish-icon { font-size: 40px; margin-bottom: 16px; }
-  .wish-card h3 {
-    font-family: 'Great Vibes', cursive;
-    font-size: 28px; color: var(--rose); margin-bottom: 10px;
-  }
-  .wish-card p { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.7; font-weight: 300; }
+/* ── STATUS BAR ── */
+.status-bar {
+  background: var(--silver);
+  border-top: 2px solid var(--silver-dark);
+  padding: 2px 6px;
+  display: flex;
+  gap: 4px;
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 11px;
+  color: var(--black);
+}
+.status-panel {
+  border-top:    1px solid var(--silver-dark);
+  border-left:   1px solid var(--silver-dark);
+  border-right:  1px solid var(--silver-light);
+  border-bottom: 1px solid var(--silver-light);
+  padding: 1px 6px;
+  flex: 1;
+}
 
-  /* ── LOVE LETTER ── */
-  #letter { background: linear-gradient(170deg, #200020 0%, #0d000d 100%); }
-  .letter-box {
-    max-width: 680px;
-    background: rgba(255,77,141,0.06);
-    border: 1px solid rgba(255,77,141,0.25);
-    border-radius: 32px; padding: 50px 40px;
-    backdrop-filter: blur(12px);
-    position: relative; overflow: hidden;
-    opacity: 0; animation: fadeUp 1s ease forwards .3s;
-  }
-  .letter-box::before {
-    content: '';
-    position: absolute; top:-100px; right:-100px;
-    width: 300px; height: 300px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,77,141,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .letter-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(40px, 7vw, 68px);
-    color: var(--gold);
-    text-shadow: 0 0 20px rgba(255,215,0,0.4);
-    margin-bottom: 28px;
-  }
-  .letter-text {
-    color: rgba(255,255,255,0.85);
-    font-size: 16px; line-height: 1.9;
-    font-weight: 300; font-style: italic;
-  }
-  .letter-sign {
-    font-family: 'Great Vibes', cursive;
-    font-size: 36px; color: var(--rose);
-    margin-top: 28px;
-  }
+/* ── INSET PANEL ── */
+.inset-panel {
+  background: #ffffff;
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+  padding: 8px;
+}
 
-  /* ── FIREWORKS ── */
-  #fireworks-canvas {
-    position: fixed; inset: 0;
-    pointer-events: none; z-index: 2;
-  }
+/* ── SCROLLING MARQUEE BANNER ── */
+.marquee-bar {
+  background: var(--black);
+  color: var(--yellow);
+  font-family: "Comic Sans MS", cursive;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 4px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: marquee-scroll 18s linear infinite;
+}
+@keyframes marquee-scroll {
+  0%   { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
 
-  /* ── FOOTER ── */
-  footer {
-    position: relative; z-index: 1;
-    text-align: center; padding: 30px 20px;
-    color: rgba(255,255,255,0.25);
-    font-size: 12px; letter-spacing: 2px;
-    background: #0d000d;
-  }
+/* ── BLINK ── */
+.blink {
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%,100% { visibility: visible; }
+  50%      { visibility: hidden; }
+}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+/* ── DESKTOP ICONS ── */
+.desktop-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+  padding: 8px;
+}
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 72px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 11px;
+  text-align: center;
+  user-select: none;
+}
+.desktop-icon .icon-img {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.desktop-icon:hover .icon-label {
+  background: var(--title-bar);
+  color: #fff;
+}
+.desktop-icon .icon-label {
+  padding: 1px 2px;
+  line-height: 1.3;
+}
 
-  /* confetti burst on birthday */
-  .confetti-piece {
-    position: fixed;
-    width: 10px; height: 14px;
-    border-radius: 2px;
-    pointer-events: none;
-    z-index: 5;
-    animation: confetti-fall linear forwards;
-  }
-  @keyframes confetti-fall {
-    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-  }
+/* ── HERO SECTION ── */
+#hero {
+  /* yellow tiled star pattern using CSS */
+  background: var(--silver);
+}
+.hero-inner {
+  text-align: center;
+  padding: 16px 8px;
+}
+.hero-title-txt {
+  font-family: "Comic Sans MS", cursive;
+  font-size: clamp(28px, 6vw, 64px);
+  font-weight: bold;
+  color: var(--red);
+  text-shadow: 3px 3px 0 var(--yellow), 5px 5px 0 var(--hotpink);
+  letter-spacing: 2px;
+}
+.hero-name-txt {
+  font-family: "Comic Sans MS", cursive;
+  font-size: clamp(22px, 4vw, 48px);
+  font-weight: bold;
+  color: var(--blue);
+  text-shadow: 2px 2px 0 #000;
+  margin: 8px 0;
+  animation: rainbow-text 1.5s linear infinite;
+}
+@keyframes rainbow-text {
+  0%   { color: #ff0000; }
+  16%  { color: #ff8800; }
+  33%  { color: #ffff00; }
+  50%  { color: #00cc00; }
+  66%  { color: #0000ff; }
+  83%  { color: #8800ff; }
+  100% { color: #ff0000; }
+}
+.hero-date {
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+  color: #660000;
+  font-weight: bold;
+}
+.hero-sub-txt {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 14px;
+  color: #006600;
+  margin-top: 6px;
+}
 
-  /* heart burst */
-  .heart-float {
-    position: fixed;
-    pointer-events: none;
-    z-index: 5;
-    font-size: 22px;
-    animation: heart-rise linear forwards;
-  }
-  @keyframes heart-rise {
-    0%  { transform: translateY(0) scale(1) rotate(-15deg); opacity:1; }
-    100%{ transform: translateY(-90vh) scale(.3) rotate(15deg); opacity:0; }
-  }
+/* clip art divider */
+.clipart-divider {
+  font-size: 20px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin: 6px 0;
+  color: var(--red);
+}
 
-  /* scroll hint */
-  .scroll-hint {
-    position: absolute; bottom: 30px;
-    left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,0.3);
-    font-size: 12px; letter-spacing: 3px;
-    text-transform: uppercase;
-    animation: bounce 2s infinite;
-  }
-  @keyframes bounce {
-    0%,100% { transform: translateX(-50%) translateY(0); }
-    50%      { transform: translateX(-50%) translateY(8px); }
-  }
+/* ── ANIMATED BALLOONS (ASCII style) ── */
+.balloon-row {
+  display: flex;
+  justify-content: space-around;
+  font-size: 30px;
+  padding: 4px;
+  animation: balloon-bounce 2s ease-in-out infinite;
+}
+@keyframes balloon-bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
 
-  @media (max-width: 480px) {
-    .letter-box { padding: 30px 20px; }
-    .cd-box     { padding: 14px 18px; min-width: 70px; }
-  }
+/* ── COUNTDOWN ── */
+.countdown-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+.countdown-table td {
+  background: #000080;
+  color: var(--yellow);
+  font-family: "Courier New", monospace;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: bold;
+  text-align: center;
+  padding: 10px 6px 4px;
+  border: 3px solid var(--silver-light);
+  min-width: 60px;
+}
+.countdown-table .cd-lbl-cell {
+  font-size: 11px;
+  font-family: "Tahoma", "Arial", sans-serif;
+  letter-spacing: 1px;
+  background: #000040;
+  color: var(--silver);
+  padding: 3px;
+  font-weight: normal;
+}
+.bday-now-msg {
+  font-family: "Comic Sans MS", cursive;
+  font-size: clamp(20px, 4vw, 36px);
+  color: var(--red);
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  display: none;
+  animation: rainbow-text 1s linear infinite;
+}
+
+/* ── WISH CARDS ── */
+.wish-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px;
+}
+.wish-cell {
+  background: #ffffcc;
+  border-top:    2px solid var(--silver-light);
+  border-left:   2px solid var(--silver-light);
+  border-right:  2px solid var(--silver-dark);
+  border-bottom: 2px solid var(--silver-dark);
+  outline: 1px solid #999;
+  padding: 10px;
+  vertical-align: top;
+  width: 33%;
+}
+.wish-cell-title {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.wish-cell-body {
+  font-family: "Times New Roman", serif;
+  font-size: 13px;
+  color: #000;
+  line-height: 1.6;
+}
+.wish-icon-lrg { font-size: 24px; display: block; margin-bottom: 4px; }
+
+/* ── LOVE LETTER ── */
+.letter-paper {
+  background: #fffff0;
+  border: 2px solid #c8a000;
+  padding: 20px 24px;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 2;
+  color: #330000;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #c8a000;
+  pointer-events: none;
+}
+.letter-heading {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 22px;
+  color: #990000;
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.letter-sign {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 20px;
+  color: var(--red);
+  text-align: right;
+  margin-top: 10px;
+}
+
+/* ── GUESTBOOK / HIT COUNTER ── */
+.hit-counter {
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  font-weight: bold;
+  background: #000;
+  color: #00ff00;
+  padding: 4px 10px;
+  border: 2px solid #00ff00;
+  display: inline-block;
+  letter-spacing: 4px;
+}
+
+/* ── TASKBAR (bottom) ── */
+.taskbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--silver);
+  border-top: 2px solid var(--silver-light);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 4px;
+  z-index: 100;
+}
+.start-btn {
+  background: var(--btn-face);
+  border-top:    2px solid var(--silver-light);
+  border-left:   2px solid var(--silver-light);
+  border-right:  2px solid var(--silver-dark);
+  border-bottom: 2px solid var(--silver-dark);
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px 3px 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+}
+.start-btn:active {
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+}
+.taskbar-sep {
+  width: 2px; height: 22px;
+  background: var(--silver-dark);
+  box-shadow: 1px 0 0 var(--silver-light);
+  margin: 0 4px;
+}
+.taskbar-task {
+  background: var(--silver);
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  height: 26px;
+  display: flex; align-items: center; gap: 4px;
+}
+.taskbar-clock {
+  margin-left: auto;
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 12px;
+  border-top:    1px solid var(--silver-dark);
+  border-left:   1px solid var(--silver-dark);
+  border-right:  1px solid var(--silver-light);
+  border-bottom: 1px solid var(--silver-light);
+  padding: 4px 8px;
+  cursor: default;
+}
+
+/* ── TOOLTIP ── */
+.tooltip {
+  display: inline-block;
+  position: relative;
+}
+.tooltip:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffcc;
+  border: 1px solid #000;
+  font-family: "Tahoma", "Arial", sans-serif;
+  font-size: 11px;
+  color: #000;
+  white-space: nowrap;
+  padding: 2px 6px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── UNDER CONSTRUCTION ── */
+.under-con {
+  background: #ffff00;
+  border: 3px solid #ff8800;
+  padding: 8px 16px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff0000;
+  text-align: center;
+  margin: 8px auto;
+  max-width: 400px;
+}
+
+/* ── SECTION HEADING (old school) ── */
+.section-h {
+  font-family: "Comic Sans MS", cursive;
+  font-size: 20px;
+  font-weight: bold;
+  color: #000080;
+  border-bottom: 2px solid #000080;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+}
+
+/* ── HORIZONTAL RULE (rainbow style) ── */
+.hr-rainbow {
+  height: 5px;
+  background: linear-gradient(90deg,
+    #ff0000,#ff8800,#ffff00,#00cc00,#0088ff,#8800ff,#ff0000);
+  border: none;
+  margin: 8px 0;
+}
+
+/* ── MUSIC BTN ── */
+#music-btn {
+  position: fixed;
+  top: 12px; right: 12px;
+  z-index: 200;
+}
+
+/* spacing for taskbar */
+body { padding-bottom: 44px; }
+
+/* ── PROGRESS BAR ── */
+.progress-outer {
+  background: var(--silver);
+  border-top:    2px solid var(--silver-dark);
+  border-left:   2px solid var(--silver-dark);
+  border-right:  2px solid var(--silver-light);
+  border-bottom: 2px solid var(--silver-light);
+  height: 18px;
+  margin: 4px 0 8px;
+  overflow: hidden;
+}
+.progress-inner {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #000080 0px, #000080 10px,
+    #1084d0 10px, #1084d0 20px
+  );
+  width: 70%;
+  animation: progress-anim 2s ease-in-out infinite alternate;
+}
+@keyframes progress-anim {
+  from { width: 40%; }
+  to   { width: 95%; }
+}
+
+/* fireworks canvas */
+#fireworks-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 2;
+}
+/* confetti */
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 14px;
+  pointer-events: none;
+  z-index: 5;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── MISC ── */
+a { color: #0000cc; text-decoration: underline; }
+a:visited { color: #660099; }
+a:hover { color: #ff0000; }
 </style>
 </head>
 <body>
 
-<!-- Stars -->
-<canvas id="stars-canvas"></canvas>
-<!-- Fireworks -->
+<!-- Fireworks canvas -->
 <canvas id="fireworks-canvas"></canvas>
 
-<!-- Music button -->
-<button id="music-btn" title="Play Music">🎵</button>
+<!-- ── MUSIC BTN (Win2k style) ── -->
+<button id="music-btn" class="win-btn tooltip" data-tip="Play Happy Birthday!" title="Play Music">
+  🎵 Music
+</button>
 
-<!-- Hidden audio: happy birthday melody via Web Audio API (no external file needed) -->
+<!-- ══════════════════════════════════════════
+     MARQUEE TOP BANNER
+══════════════════════════════════════════ -->
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    &nbsp;&nbsp;&nbsp;🎂&nbsp; HAPPY BIRTHDAY SHONNNNA!!! &nbsp;💕&nbsp; You are SO SPECIAL!!! &nbsp;🎉&nbsp; Wishing you ALL the happiness in the world!!! &nbsp;🌸&nbsp; Today is YOUR day!!! &nbsp;⭐&nbsp; Click anywhere for SURPRISE!!! &nbsp;🎈&nbsp; HAPPY BIRTHDAY SHONNNNA!!! &nbsp;💕&nbsp; You are SO SPECIAL!!! &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
 
-<!-- ════════════════════ HERO ════════════════════ -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="date-badge">🌸 2nd April 🌸</div>
-  <div class="hero-title">Happy Birthday</div>
-  <div class="hero-name" id="hero-name">shonnnna 💕</div>
-  <div class="hero-sub">Wishing you all the magic in the world</div>
-  <div class="balloons">
-    <div class="balloon"></div><div class="balloon"></div>
-    <div class="balloon"></div><div class="balloon"></div>
-    <div class="balloon"></div><div class="balloon"></div>
-  </div>
-  <div class="scroll-hint">↓ scroll ↓</div>
-</section>
-
-<!-- ════════════════════ COUNTDOWN ════════════════════ -->
-<section id="countdown">
-  <div class="section-label">⏳ Until Your Special Day</div>
-  <div class="cd-title">Counting Down…</div>
-  <div class="cd-boxes" id="cd-boxes">
-    <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Minutes</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Seconds</div></div>
-  </div>
-  <div class="birthday-msg" id="bday-msg">🎉 It's Your Birthday! 🎉</div>
-</section>
-
-<!-- ════════════════════ WISHES ════════════════════ -->
-<section id="wishes">
-  <div class="wishes-title">Birthday Wishes 🌷</div>
-  <div class="cards-grid">
-    <div class="wish-card">
-      <div class="wish-icon">💖</div>
-      <h3>Endless Love</h3>
-      <p>May every single day of your life be filled with the kind of love that makes your heart smile from the inside out.</p>
+<!-- ══════════════════════════════════════════
+     HERO WINDOW
+══════════════════════════════════════════ -->
+<div class="window" id="hero">
+  <div class="title-bar">
+    <div class="title-bar-text">
+      <span class="title-bar-icon">🎂</span>
+      <span>Happy Birthday - Shonnnna.htm - Microsoft Internet Explorer</span>
     </div>
-    <div class="wish-card">
-      <div class="wish-icon">🌟</div>
-      <h3>Shine Bright</h3>
-      <p>You are the most radiant star in my universe. Keep shining, keep glowing — the world is brighter because of you.</p>
-    </div>
-    <div class="wish-card">
-      <div class="wish-icon">🦋</div>
-      <h3>Sweet Dreams</h3>
-      <p>May all your beautiful dreams turn into reality this year. You deserve every happiness life can possibly offer.</p>
-    </div>
-    <div class="wish-card">
-      <div class="wish-icon">🌺</div>
-      <h3>Bloom Always</h3>
-      <p>Just like a flower in spring, may you bloom with joy, confidence, and beauty in everything you do this year.</p>
-    </div>
-    <div class="wish-card">
-      <div class="wish-icon">🎂</div>
-      <h3>Cake & Joy</h3>
-      <p>Life is short — eat the cake, dance to the music, and celebrate every little moment. Today is ALL about you!</p>
-    </div>
-    <div class="wish-card">
-      <div class="wish-icon">🌙</div>
-      <h3>Forever & Always</h3>
-      <p>No matter where life takes us, I'll always be here — your biggest fan, your safest place, and your greatest love.</p>
+    <div class="title-bar-buttons">
+      <div class="tb-btn" title="Minimize">_</div>
+      <div class="tb-btn" title="Maximize">□</div>
+      <div class="tb-btn close-btn" title="Close">✕</div>
     </div>
   </div>
-</section>
-
-<!-- ════════════════════ LETTER ════════════════════ -->
-<section id="letter">
-  <div class="letter-box">
-    <div class="letter-title">A Little Note 💌</div>
-    <div class="letter-text">
-      To the most wonderful person I know,<br><br>
-      On this beautiful day, I want you to know that you are not just someone special to me — you are everything.
-      Your laugh is my favourite sound, your smile is my favourite sight, and your love is my greatest gift.<br><br>
-      You make ordinary days feel extraordinary simply by being in them.
-      Every morning I wake up grateful that I get to have you in my life.<br><br>
-      Today is your day. I hope it's as magical, warm, and extraordinary as you are.
-      A thousand candles couldn't light up a room the way you do just by walking in.<br><br>
-      Happy Birthday, my love. Here's to you — and to all the adventures still ahead of us. 🌹
-    </div>
-    <div class="letter-sign">With all my heart ❤️</div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">View</span>
+    <span class="menu-item">Favorites</span>
+    <span class="menu-item">Tools</span>
+    <span class="menu-item">Help</span>
   </div>
-</section>
 
-<footer>Made with 💕 especially for you • 2nd April</footer>
+  <div class="win-content">
+    <!-- Under construction notice -->
+    <div class="under-con">
+      🚧 &nbsp; UNDER CONSTRUCTION &nbsp; 🚧<br/>
+      <small>This page is ALWAYS being updated for Shonnnna!!!</small>
+    </div>
 
+    <div class="hero-inner">
+      <div class="balloon-row">🎈🎈🎈🎈🎈🎈</div>
+      <hr class="hr-rainbow"/>
+      <div class="hero-date">★ 2nd April ★</div>
+      <div class="hero-title-txt">★ Happy Birthday ★</div>
+      <div class="hero-name-txt">shonnnna 💕</div>
+      <div class="clipart-divider">✿✿✿✿✿✿✿✿✿✿</div>
+      <div class="hero-sub-txt">
+        Wishing you all the magic in the world!!! <span class="blink">♥</span>
+      </div>
+      <br/>
+      <!-- Progress bar (loading love) -->
+      <div style="font-family:'Tahoma',sans-serif;font-size:11px;color:#000">
+        Loading love for Shonnnna... please wait!!!
+      </div>
+      <div class="progress-outer"><div class="progress-inner"></div></div>
+      <div style="text-align:center;margin-top:8px;">
+        <button class="win-btn" onclick="launchConfetti(); createBurst(window.innerWidth/2, window.innerHeight/3)">
+          🎉 Click for Surprise!!!
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop icons -->
+    <hr class="hr-rainbow"/>
+    <div class="desktop-icons" style="background:#008080;padding:10px;outline:1px solid #000;">
+      <div class="desktop-icon tooltip" data-tip="Birthday Wishes!" onclick="document.getElementById('wishes-win').scrollIntoView({behavior:'smooth'})">
+        <span class="icon-img">🎂</span>
+        <span class="icon-label">Birthday<br/>Wishes</span>
+      </div>
+      <div class="desktop-icon tooltip" data-tip="Countdown!" onclick="document.getElementById('countdown-win').scrollIntoView({behavior:'smooth'})">
+        <span class="icon-img">⏰</span>
+        <span class="icon-label">Count<br/>Down</span>
+      </div>
+      <div class="desktop-icon tooltip" data-tip="Love Letter!" onclick="document.getElementById('letter-win').scrollIntoView({behavior:'smooth'})">
+        <span class="icon-img">💌</span>
+        <span class="icon-label">Love<br/>Letter</span>
+      </div>
+      <div class="desktop-icon tooltip" data-tip="Play music!" onclick="document.getElementById('music-btn').click()">
+        <span class="icon-img">🎵</span>
+        <span class="icon-label">Music<br/>Player</span>
+      </div>
+      <div class="desktop-icon tooltip" data-tip="FIREWORKS!!!" onclick="launchFireworks()">
+        <span class="icon-img">🎆</span>
+        <span class="icon-label">Fire<br/>works!</span>
+      </div>
+      <div class="desktop-icon tooltip" data-tip="Open Recycle Bin">
+        <span class="icon-img">🗑️</span>
+        <span class="icon-label">Recycle<br/>Bin</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-panel">🌐 Birthday Page for Shonnnna</div>
+    <div class="status-panel">✅ Page loaded successfully</div>
+    <div class="status-panel">❤️ Made with love</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COUNTDOWN WINDOW
+══════════════════════════════════════════ -->
+<div class="window" id="countdown-win">
+  <div class="title-bar">
+    <div class="title-bar-text">
+      <span class="title-bar-icon">⏰</span>
+      <span>Birthday Countdown - Notepad</span>
+    </div>
+    <div class="title-bar-buttons">
+      <div class="tb-btn">_</div>
+      <div class="tb-btn">□</div>
+      <div class="tb-btn close-btn">✕</div>
+    </div>
+  </div>
+
+  <div class="win-content">
+    <div class="section-h">⏳ Counting Down to YOUR Special Day!!!</div>
+    <div class="inset-panel" style="text-align:center;">
+      <table class="countdown-table" id="cd-table">
+        <tr>
+          <td id="cd-days">--</td>
+          <td style="width:10px;background:transparent;font-size:24px;color:#000;border:none;">:</td>
+          <td id="cd-hours">--</td>
+          <td style="width:10px;background:transparent;font-size:24px;color:#000;border:none;">:</td>
+          <td id="cd-mins">--</td>
+          <td style="width:10px;background:transparent;font-size:24px;color:#000;border:none;">:</td>
+          <td id="cd-secs">--</td>
+        </tr>
+        <tr>
+          <td class="cd-lbl-cell">DAYS</td>
+          <td style="background:transparent;border:none;"></td>
+          <td class="cd-lbl-cell">HOURS</td>
+          <td style="background:transparent;border:none;"></td>
+          <td class="cd-lbl-cell">MINS</td>
+          <td style="background:transparent;border:none;"></td>
+          <td class="cd-lbl-cell">SECS</td>
+        </tr>
+      </table>
+      <div class="bday-now-msg" id="bday-msg">
+        🎉🎉🎉 IT'S YOUR BIRTHDAY!!! 🎉🎉🎉<br/>
+        <span class="blink">HAPPY BIRTHDAY SHONNNNA!!!</span>
+      </div>
+    </div>
+    <div style="font-family:'Tahoma',sans-serif;font-size:11px;text-align:center;margin-top:8px;">
+      <span class="blink">★</span> Countdown updates every second!!! <span class="blink">★</span>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-panel" id="cd-status-bar">Counting down...</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BIRTHDAY WISHES WINDOW
+══════════════════════════════════════════ -->
+<div class="window" id="wishes-win">
+  <div class="title-bar">
+    <div class="title-bar-text">
+      <span class="title-bar-icon">🌷</span>
+      <span>Birthday Wishes for Shonnnna - WordPad</span>
+    </div>
+    <div class="title-bar-buttons">
+      <div class="tb-btn">_</div>
+      <div class="tb-btn">□</div>
+      <div class="tb-btn close-btn">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">Format</span>
+    <span class="menu-item">Help</span>
+  </div>
+
+  <div class="win-content">
+    <div class="section-h">🌷 Birthday Wishes 🌷</div>
+    <div class="clipart-divider">✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+
+    <table class="wish-table">
+      <tr>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">💖</span>
+          <div class="wish-cell-title">Endless Love</div>
+          <div class="wish-cell-body">May every single day of your life be filled with the kind of love that makes your heart smile from the inside out.</div>
+        </td>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">🌟</span>
+          <div class="wish-cell-title">Shine Bright</div>
+          <div class="wish-cell-body">You are the most radiant star in my universe. Keep shining, keep glowing — the world is brighter because of you.</div>
+        </td>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">🦋</span>
+          <div class="wish-cell-title">Sweet Dreams</div>
+          <div class="wish-cell-body">May all your beautiful dreams turn into reality this year. You deserve every happiness life can possibly offer.</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">🌺</span>
+          <div class="wish-cell-title">Bloom Always</div>
+          <div class="wish-cell-body">Just like a flower in spring, may you bloom with joy, confidence, and beauty in everything you do this year.</div>
+        </td>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">🎂</span>
+          <div class="wish-cell-title">Cake &amp; Joy</div>
+          <div class="wish-cell-body">Life is short — eat the cake, dance to the music, and celebrate every little moment. Today is ALL about you!</div>
+        </td>
+        <td class="wish-cell">
+          <span class="wish-icon-lrg">🌙</span>
+          <div class="wish-cell-title">Forever &amp; Always</div>
+          <div class="wish-cell-body">No matter where life takes us, I&apos;ll always be here — your biggest fan, your safest place, and your greatest love.</div>
+        </td>
+      </tr>
+    </table>
+
+    <hr class="hr-rainbow"/>
+
+    <div style="text-align:center;">
+      <button class="win-btn" onclick="launchConfetti()">🎊 Launch Confetti!!!</button>
+      &nbsp;
+      <button class="win-btn" onclick="launchFireworks()">🎆 Fireworks!!!</button>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-panel">6 wishes loaded</div>
+    <div class="status-panel">All wishes = TRUE</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOVE LETTER WINDOW
+══════════════════════════════════════════ -->
+<div class="window" id="letter-win">
+  <div class="title-bar">
+    <div class="title-bar-text">
+      <span class="title-bar-icon">💌</span>
+      <span>A Little Note - Microsoft Outlook Express</span>
+    </div>
+    <div class="title-bar-buttons">
+      <div class="tb-btn">_</div>
+      <div class="tb-btn">□</div>
+      <div class="tb-btn close-btn">✕</div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">View</span>
+    <span class="menu-item">Insert</span>
+    <span class="menu-item">Format</span>
+    <span class="menu-item">Tools</span>
+    <span class="menu-item">Message</span>
+    <span class="menu-item">Help</span>
+  </div>
+
+  <div class="win-content">
+    <div style="background:var(--silver);border-bottom:1px solid var(--silver-dark);padding:6px;font-family:'Tahoma',sans-serif;font-size:12px;">
+      <div><strong>From:</strong> Someone Who Loves You Very Much ❤️</div>
+      <div><strong>To:</strong> shonnnna 💕</div>
+      <div><strong>Date:</strong> 2nd April <span class="blink">✉</span></div>
+      <div><strong>Subject:</strong> Happy Birthday my love!!! 🎂🎂🎂</div>
+    </div>
+
+    <div class="win-content">
+      <div class="letter-paper">
+        <div class="letter-heading">💌 A Little Note 💌</div>
+        To the most wonderful person I know,<br/><br/>
+        On this beautiful day, I want you to know that you are not just someone special to me — you are everything.
+        Your laugh is my favourite sound, your smile is my favourite sight, and your love is my greatest gift.<br/><br/>
+        You make ordinary days feel extraordinary simply by being in them.
+        Every morning I wake up grateful that I get to have you in my life.<br/><br/>
+        Today is your day. I hope it&apos;s as magical, warm, and extraordinary as you are.
+        A thousand candles couldn&apos;t light up a room the way you do just by walking in.<br/><br/>
+        Happy Birthday, my love. Here&apos;s to you — and to all the adventures still ahead of us. 🌹
+        <div class="letter-sign">With all my heart ❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-panel">📧 1 message</div>
+    <div class="status-panel">❤️ Sent with love</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FOOTER / GUESTBOOK WINDOW
+══════════════════════════════════════════ -->
+<div class="window">
+  <div class="title-bar">
+    <div class="title-bar-text">
+      <span class="title-bar-icon">📊</span>
+      <span>Site Stats - GeoCities Toolbar</span>
+    </div>
+    <div class="title-bar-buttons">
+      <div class="tb-btn">_</div>
+      <div class="tb-btn">□</div>
+      <div class="tb-btn close-btn">✕</div>
+    </div>
+  </div>
+  <div class="win-content" style="text-align:center;font-family:'Tahoma','Arial',sans-serif;font-size:12px;padding:12px;">
+    <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:11px;color:#666;margin-bottom:4px;">YOU ARE VISITOR NUMBER</div>
+        <div class="hit-counter" id="hit-counter">000000</div>
+      </div>
+      <div style="font-size:11px;color:#666;">
+        <div>⭐ Best viewed in</div>
+        <div><strong>Internet Explorer 6.0</strong></div>
+        <div>at 800×600 resolution</div>
+      </div>
+      <div style="font-size:11px;color:#666;">
+        <div>🏠 <a href="#">Add to Favorites</a></div>
+        <div>📧 <a href="#">Sign Guestbook</a></div>
+        <div>🔗 <a href="#">Link to Us</a></div>
+      </div>
+    </div>
+    <hr class="hr-rainbow" style="margin:12px 0;"/>
+    <div style="font-size:11px;color:#666;">
+      Made with 💕 especially for Shonnnna &nbsp;•&nbsp; 2nd April &nbsp;•&nbsp;
+      <span class="blink">★ Happy Birthday ★</span>
+    </div>
+    <div style="font-size:10px;color:#999;margin-top:4px;">
+      © 2025 · This site is protected by Clippy™ Anti-Virus · Best viewed in 256 colors
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TASKBAR
+══════════════════════════════════════════ -->
+<div class="taskbar">
+  <button class="start-btn" onclick="launchConfetti()">
+    <span style="font-size:16px;">⊞</span> Start
+  </button>
+  <div class="taskbar-sep"></div>
+  <div class="taskbar-task">🎂 Happy Birthday - IE</div>
+  <div class="taskbar-task">💌 Outlook Express</div>
+  <div class="taskbar-task">🎵 Music Player</div>
+  <div class="taskbar-clock" id="taskbar-clock">12:00 AM</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
 <script>
-/* ══════════════════════════════════════════
-   STARS
-══════════════════════════════════════════ */
+/* ── CLOCK ── */
+function updateClock(){
+  const now = new Date();
+  let h = now.getHours(), m = now.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('taskbar-clock').textContent =
+    String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* ── HIT COUNTER ── */
 (function(){
-  const c = document.getElementById('stars-canvas');
-  const ctx = c.getContext('2d');
-  let stars = [];
-  function resize(){ c.width=innerWidth; c.height=innerHeight; init(); }
-  function init(){
-    stars=[];
-    for(let i=0;i<160;i++){
-      stars.push({x:Math.random()*c.width, y:Math.random()*c.height,
-        r:Math.random()*1.6+.2, a:Math.random(), da:Math.random()*.02-.01});
-    }
-  }
-  function draw(){
-    ctx.clearRect(0,0,c.width,c.height);
-    stars.forEach(s=>{
-      s.a+=s.da;
-      if(s.a<=0||s.a>=1) s.da*=-1;
-      ctx.beginPath();
-      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(255,255,255,${s.a})`;
-      ctx.fill();
-    });
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',resize);
-  resize(); draw();
+  let n = Math.floor(Math.random()*90000)+10000;
+  document.getElementById('hit-counter').textContent = String(n).padStart(6,'0');
 })();
 
-/* ══════════════════════════════════════════
-   COUNTDOWN
-══════════════════════════════════════════ */
+/* ── COUNTDOWN ── */
 function updateCountdown(){
   const now = new Date();
-  const year = now.getMonth()>3||(now.getMonth()===3&&now.getDate()>2) ? now.getFullYear()+1 : now.getFullYear();
-  const target = new Date(year, 3, 2, 0, 0, 0); // April = month 3
+  const year = (now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() > 2))
+    ? now.getFullYear() + 1 : now.getFullYear();
+  const target = new Date(year, 3, 2, 0, 0, 0);
   const diff = target - now;
 
   if(diff <= 0){
-    document.getElementById('cd-boxes').style.display='none';
-    document.getElementById('bday-msg').style.display='block';
+    document.getElementById('cd-table').style.display = 'none';
+    document.getElementById('bday-msg').style.display = 'block';
+    document.getElementById('cd-status-bar').textContent = "🎉 IT'S BIRTHDAY TIME!!!";
     launchConfetti(); launchFireworks();
     return;
   }
-  const d = Math.floor(diff/86400000);
-  const h = Math.floor((diff%86400000)/3600000);
-  const m = Math.floor((diff%3600000)/60000);
-  const s = Math.floor((diff%60000)/1000);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
   document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
   document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
   document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
   document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  document.getElementById('cd-status-bar').textContent =
+    d + ' days, ' + h + ' hours, ' + m + ' mins, ' + s + ' secs remaining...';
 }
-setInterval(updateCountdown,1000); updateCountdown();
+setInterval(updateCountdown, 1000); updateCountdown();
 
-/* ══════════════════════════════════════════
-   MUSIC — Web Audio API Happy Birthday tune
-══════════════════════════════════════════ */
-let audioCtx, musicPlaying=false;
+/* ── MUSIC — Web Audio API ── */
+let audioCtx, musicPlaying = false, loopInterval = null;
 const happyBdayNotes = [
-  // freq, duration(s)
   [264,.375],[264,.125],[297,.5],[264,.5],[352,.5],[330,1],
   [264,.375],[264,.125],[297,.5],[264,.5],[396,.5],[352,1],
   [264,.375],[264,.125],[528,.5],[440,.5],[352,.5],[330,.5],[297,1],
   [470,.375],[470,.125],[440,.5],[352,.5],[396,.5],[352,1]
 ];
-
 function playNote(ctx, freq, start, dur){
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.connect(gain); gain.connect(ctx.destination);
-  osc.type='sine';
+  osc.type = 'sine';
   osc.frequency.setValueAtTime(freq, start);
   gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(0.35, start+0.02);
-  gain.gain.linearRampToValueAtTime(0, start+dur-0.02);
-  osc.start(start); osc.stop(start+dur);
+  gain.gain.linearRampToValueAtTime(0.35, start + 0.02);
+  gain.gain.linearRampToValueAtTime(0, start + dur - 0.02);
+  osc.start(start); osc.stop(start + dur);
 }
-
 function playBirthday(){
-  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   let t = audioCtx.currentTime + 0.1;
-  happyBdayNotes.forEach(([f,d])=>{ playNote(audioCtx,f,t,d); t+=d; });
+  happyBdayNotes.forEach(([f, d]) => { playNote(audioCtx, f, t, d); t += d; });
 }
-
-let loopInterval = null;
-document.getElementById('music-btn').addEventListener('click',()=>{
+document.getElementById('music-btn').addEventListener('click', () => {
   if(!musicPlaying){
-    musicPlaying=true;
-    document.getElementById('music-btn').textContent='⏸';
+    musicPlaying = true;
+    document.getElementById('music-btn').textContent = '⏸ Stop';
     playBirthday();
-    // repeat every ~8s (approximate song length)
     loopInterval = setInterval(playBirthday, 8200);
   } else {
-    musicPlaying=false;
-    document.getElementById('music-btn').textContent='🎵';
+    musicPlaying = false;
+    document.getElementById('music-btn').textContent = '🎵 Music';
     clearInterval(loopInterval);
-    if(audioCtx){ audioCtx.close(); audioCtx=null; }
+    if(audioCtx){ audioCtx.close(); audioCtx = null; }
   }
 });
 
-/* ══════════════════════════════════════════
-   FIREWORKS
-══════════════════════════════════════════ */
+/* ── FIREWORKS ── */
 const fw = document.getElementById('fireworks-canvas');
 const fctx = fw.getContext('2d');
-fw.width=innerWidth; fw.height=innerHeight;
-window.addEventListener('resize',()=>{ fw.width=innerWidth; fw.height=innerHeight; });
-let particles=[];
-
-function createBurst(x,y){
-  const colors=['#ff4d8d','#ffd700','#ff80b5','#c84bff','#4bcfff','#ff6b6b','#fff'];
-  for(let i=0;i<60;i++){
-    const angle=Math.random()*Math.PI*2;
-    const speed=Math.random()*5+2;
+fw.width = innerWidth; fw.height = innerHeight;
+window.addEventListener('resize', () => { fw.width = innerWidth; fw.height = innerHeight; });
+let particles = [];
+function createBurst(x, y){
+  const colors = ['#ff0000','#ffff00','#ff00ff','#00ff00','#0088ff','#ff8800','#ffffff'];
+  for(let i = 0; i < 70; i++){
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 6 + 2;
     particles.push({
-      x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
-      color:colors[Math.floor(Math.random()*colors.length)],
-      alpha:1,decay:Math.random()*.015+.008,r:Math.random()*3+1
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1,
+      decay: Math.random() * .015 + .008,
+      r: Math.random() * 3 + 1
     });
   }
 }
-
 function animateFireworks(){
-  fctx.clearRect(0,0,fw.width,fw.height);
-  particles=particles.filter(p=>p.alpha>0);
-  particles.forEach(p=>{
-    p.x+=p.vx; p.y+=p.vy;
-    p.vy+=.08; p.alpha-=p.decay;
-    fctx.globalAlpha=p.alpha;
+  fctx.clearRect(0, 0, fw.width, fw.height);
+  particles = particles.filter(p => p.alpha > 0);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vy += .08; p.alpha -= p.decay;
+    fctx.globalAlpha = p.alpha;
     fctx.beginPath();
-    fctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    fctx.fillStyle=p.color;
+    fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    fctx.fillStyle = p.color;
     fctx.fill();
   });
-  fctx.globalAlpha=1;
+  fctx.globalAlpha = 1;
   requestAnimationFrame(animateFireworks);
 }
 animateFireworks();
 
-let fwActive=false;
+let fwActive = false;
 function launchFireworks(){
-  if(fwActive) return; fwActive=true;
-  setInterval(()=>{
-    createBurst(Math.random()*fw.width, Math.random()*fw.height*.6);
-  },600);
+  if(fwActive) return; fwActive = true;
+  let count = 0;
+  const iv = setInterval(() => {
+    createBurst(Math.random() * fw.width, Math.random() * fw.height * 0.6);
+    count++;
+    if(count > 20){ clearInterval(iv); fwActive = false; }
+  }, 400);
 }
 
-// Click anywhere = burst + floating heart
-document.addEventListener('click', e=>{
-  createBurst(e.clientX, e.clientY);
-  const h=document.createElement('div');
-  h.className='heart-float';
-  h.textContent='❤️';
-  h.style.left=e.clientX+'px'; h.style.top=e.clientY+'px';
-  h.style.animationDuration=(Math.random()*2+2)+'s';
-  document.body.appendChild(h);
-  h.addEventListener('animationend',()=>h.remove());
-});
-
-/* ══════════════════════════════════════════
-   CONFETTI
-══════════════════════════════════════════ */
+/* ── CONFETTI ── */
 function launchConfetti(){
-  const colors=['#ff4d8d','#ffd700','#ff80b5','#c84bff','#4bcfff','#ff6b6b'];
-  for(let i=0;i<120;i++){
-    setTimeout(()=>{
-      const c=document.createElement('div');
-      c.className='confetti-piece';
-      c.style.left=Math.random()*100+'vw';
-      c.style.top='-20px';
-      c.style.background=colors[Math.floor(Math.random()*colors.length)];
-      c.style.transform=`rotate(${Math.random()*360}deg)`;
-      c.style.animationDuration=(Math.random()*3+2)+'s';
-      c.style.animationDelay=Math.random()*2+'s';
-      document.body.appendChild(c);
-      c.addEventListener('animationend',()=>c.remove());
-    }, i*30);
+  const colors = ['#ff0000','#ffff00','#ff00ff','#00cc00','#0088ff','#ff8800'];
+  for(let i = 0; i < 80; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:-20px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*2+2}s;
+      animation-delay:${Math.random()*1}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
   }
 }
+
+/* ── CLICK = burst ── */
+document.addEventListener('click', e => {
+  if(e.target.closest('.win-btn') || e.target.closest('.tb-btn') || e.target.closest('.menu-item') || e.target.closest('.taskbar')) return;
+  createBurst(e.clientX, e.clientY);
+});
+
+/* ── AUTO LAUNCH on load ── */
+setTimeout(() => {
+  launchConfetti();
+  createBurst(window.innerWidth / 2, window.innerHeight / 3);
+}, 800);
 </script>
 </body>
 </html>
